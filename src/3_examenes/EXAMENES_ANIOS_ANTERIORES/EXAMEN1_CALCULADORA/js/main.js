@@ -1,8 +1,9 @@
 //---
+console.log(document.querySelectorAll(".botonOperacion").length)
 //array con todos los botones de operaciones para poder quitarlos en el modo avanzado
 //Se usa querySelectorAll para coger los elementos por la clase botonOperacion.
 //con querySelectorAll no se cambian los índices al borrar elementos.
-const listaBotonesOperaciones = document.querySelectorAll(".botonOperacion"); 
+const nodos = Array.from(document.querySelectorAll(".botonOperacion")); 
 
 //radios
 var arrayRadioSeleccionado = document.getElementsByName("versiones");
@@ -10,7 +11,10 @@ var arrayRadioSeleccionado = document.getElementsByName("versiones");
 //calculadora modo avanzada
 //<input type="button" value="+" class="botonOperacion"></input>
 
-let nodosBorrados = [];
+
+let nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos
+let nodosBorradosAvanzada = [];
+
 
 //recorremos inputs radios para borrar nodos según lo que pulsemos
 for (let inputRadio of arrayRadioSeleccionado) {
@@ -18,57 +22,74 @@ for (let inputRadio of arrayRadioSeleccionado) {
     //sacamos el input que está seleccionado:
     inputRadio.addEventListener("change", function (e) {
 
+
+
         //console.log(e.target); //input radio seleccionado
 
         if (e.target.id == "versionBasica") {
 
-            for (let boton of nodosBorrados) {
-                
-                //borramos botones antes de ponerlos 
-                boton.parentNode.removeChild(boton);
-
+            while (nodosBorradosAvanzada.length > 0) {
+                let boton = nodosBorradosAvanzada.shift(); // Saca el primero y lo elimina del array
+                boton.parentNode.removeChild(boton);     // Lo borra del DOM
             }
 
             //ponemos los botones de la versión básica:
+            console.log("Cantidad encontrada:", nodos.length, nodos);
+            document.getElementById("tdOperacion1").appendChild(nodos[0]);
+            console.log("Cantidad encontrada:", nodos.length, nodos);
+            //nodosBorradosBasica.push(nodosBorradosBasica[0]);
+            document.getElementById("tdOperacion2").appendChild(nodos[1]);
+            //nodosBorradosBasica.push(nodosBorradosBasica[1]);
+            document.getElementById("tdOperacion3").appendChild(nodos[2]);
+            //nodosBorradosBasica.push(nodosBorradosBasica[2]);
+            document.getElementById("tdOperacion4").appendChild(nodos[3]);
+            //nodosBorradosBasica.push(nodosBorradosBasica[3]);
 
-            document.getElementById("tdOperacion1").appendChild(nodosBorrados[0]);
-            document.getElementById("tdOperacion2").appendChild(nodosBorrados[1]);
-            document.getElementById("tdOperacion3").appendChild(nodosBorrados[2]);
-            document.getElementById("tdOperacion4").appendChild(nodosBorrados[3]);
-
-            document.getElementById("tdOperacion5").appendChild(nodosBorrados[4]);
-            document.getElementById("tdOperacion8").appendChild(nodosBorrados[5]);
+            document.getElementById("tdOperacion5").appendChild(nodos[4]);
+            //nodosBorradosBasica.push(nodosBorradosBasica[3]);
+            document.getElementById("tdOperacion8").appendChild(nodos[5]);
+            //nodosBorradosBasica.push(nodosBorradosBasica[5]);
 
 
             
         }
         if (e.target.id == "versionAvanzada") {
             //borramos los botones de la versión básica:
-            for (let boton of listaBotonesOperaciones) {
-                //console.log(boton.parentNode);
-                //añadimos al array nodoBorrados cada nodo borrado
-                nodosBorrados.push(boton.parentNode.removeChild(boton));
-
-                
+            
+            while (nodosBorradosBasica.length > 0) {
+                let boton = nodosBorradosBasica.shift(); // Saca el primero y lo elimina del array
+                boton.parentNode.removeChild(boton);     // Lo borra del DOM
             }
+
+            nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos para que luego en versionBasica podamos recorrerlo otra vez
 
             let nodoLog = createNode("input", "", "", "", [{type: "button"}, {value: "log"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion1").appendChild(nodoLog);
+            nodosBorradosAvanzada.push(nodoLog);
 
             let nodoAbs = createNode("input", "", "", "", [{type: "button"}, {value: "abs"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion2").appendChild(nodoAbs);
+            nodosBorradosAvanzada.push(nodoAbs);
 
             let nodoCos = createNode("input", "", "", "", [{type: "button"}, {value: "cos"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion3").appendChild(nodoCos);
+            nodosBorradosAvanzada.push(nodoCos);
 
             let nodoSen = createNode("input", "", "", "", [{type: "button"}, {value: "sen"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion4").appendChild(nodoSen);
+            nodosBorradosAvanzada.push(nodoSen);
 
             let nodoArcocos = createNode("input", "", "", "", [{type: "button"}, {value: "arcocos"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion5").appendChild(nodoArcocos);
+            nodosBorradosAvanzada.push(nodoArcocos);
 
             let nodoArcosen = createNode("input", "", "", "", [{type: "button"}, {value: "arcosen"}, {class: "botonOperacion"}]);
-            document.getElementById("tdOperacion8").appendChild(nodoArcosen);
+            document.getElementById("tdOperacion6").appendChild(nodoArcosen);
+            nodosBorradosAvanzada.push(nodoArcosen);
+
+            let nodoIgual = createNode("input", "", "", "", [{type: "button"}, {value: "="}, {class: "botonOperacion"}]);
+            document.getElementById("tdOperacion8").appendChild(nodoIgual);
+            nodosBorradosAvanzada.push(nodoIgual);
         }
 
     });
