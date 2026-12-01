@@ -5,6 +5,8 @@ console.log(document.querySelectorAll(".botonOperacion").length)
 //con querySelectorAll no se cambian los índices al borrar elementos.
 const nodos = Array.from(document.querySelectorAll(".botonOperacion")); 
 
+const taResultado = document.getElementById("taResultado");
+
 //radios
 var arrayRadioSeleccionado = document.getElementsByName("versiones");
 
@@ -16,13 +18,44 @@ let nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos
 let nodosBorradosAvanzada = [];
 
 
+
+taResultado.addEventListener("input", function (e) {
+
+    //aquí vemos que sean solo números y puntos decimal
+    //var regExp = new RegExp("/^\d+(\.\d+)?$/",""); ///^\d+(\.\d+)?$/;
+    
+    let valor = e.target.value.replace(/[^0-9.]/g, ""); // Elimina cualquier carácter que NO sea 
+                                                        // número o punto
+
+    let regExpPunto = new RegExp("\\.", "g");
+
+    let ultimoDigito = e.target.value.length-1;
+
+    //si el valor contiene un punto ya, quitamos que se pueda poner otro punto
+    if (regExpPunto.test(valor)) {
+        e.target.value = e.target.value.substring(0, e.target.value.length-1); //se borra
+        //valor = valor.replace(ultimoDigito, "");
+    }
+
+    e.target.value = valor;
+
+
+    // console.log(taResultado.value);
+
+    // let ultimoDigito = e.target.value.charAt(e.target.value.length - 1);
+    // console.log(ultimoDigito);
+
+    // if (!regExp.test(ultimoDigito)) { //si NO es número o punto decimal
+        
+    //     e.target.value = e.target.value.substring(0, e.target.value.length-1); //se borra
+    // }
+});
+
 //recorremos inputs radios para borrar nodos según lo que pulsemos
 for (let inputRadio of arrayRadioSeleccionado) {
 
     //sacamos el input que está seleccionado:
     inputRadio.addEventListener("change", function (e) {
-
-
 
         //console.log(e.target); //input radio seleccionado
 
@@ -34,9 +67,8 @@ for (let inputRadio of arrayRadioSeleccionado) {
             }
 
             //ponemos los botones de la versión básica:
-            console.log("Cantidad encontrada:", nodos.length, nodos);
             document.getElementById("tdOperacion1").appendChild(nodos[0]);
-            console.log("Cantidad encontrada:", nodos.length, nodos);
+            nodos[0].addEventListener("click", suma()); //este es el +
             //nodosBorradosBasica.push(nodosBorradosBasica[0]);
             document.getElementById("tdOperacion2").appendChild(nodos[1]);
             //nodosBorradosBasica.push(nodosBorradosBasica[1]);
@@ -98,6 +130,27 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
 
 /*************************************************************************** */
+
+function suma() {
+
+    taResultado.innerHTML += "+";
+
+    //cuando se haga click en el botón de suma, se recoge lo que haya en el textarea
+    let partesSigno = taResultado.value.split("+");
+
+    let resultado = 0;
+
+    //vamos recorriendo partesSigno y vamos sumando todos
+    for (let i in partesSigno) {
+
+        resultado += partesSigno[i];
+    }
+
+    return resultado;
+}
+
+
+
 //---------------------------------------------
 //                 FUNCIÓN CREARNODOS
 //---------------------------------------------
