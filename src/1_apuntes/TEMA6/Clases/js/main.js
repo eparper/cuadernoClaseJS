@@ -1,4 +1,4 @@
-import muestraPassword, {sayHello, edad, Usuario as User} from "./modules/usuarios"; //muestraPassword es el por defecto
+import muestraPassword, {sayHello, edad, Usuario as User, Usuario, Gamer} from "./modules/usuarios"; //muestraPassword es el por defecto
 
 const info = document.getElementById("info");
 
@@ -24,9 +24,28 @@ const info = document.getElementById("info");
 
 //********************** */
 var user1 = new User("Pepe", "Ordoñez");
-var user2 = new User();
-var user3 = new User("Ana", undefined, "cnvkeorihe"); //SI NO QUEREMOS PONER APELLIDOS SE PONE UNDEFINED
+var user2 = new User("Iron man", "Pérez");
+var user3 = new User("Ana", "Jiménez"); //SI NO QUEREMOS PONER APELLIDOS SE PONE UNDEFINED
+var user4 = new User("Capitán América", "Gutiérrez");
+var user5 = new User("Hulk", "Del pozo");
 
-info.innerHTML = `Usuario ${user1.nombre} ${user1.apellidos} ${user1.password} creado correctamente.`;
-info.innerHTML += `<hr>Usuario ${user2.nombre} ${user2.apellidos} ${user2.password} creado correctamente.`;
-info.innerHTML += `<hr>Usuario ${user3.nombre} ${user3.apellidos} ${user3.password} creado correctamente.`;
+// user1.nombre = "holamundo";
+//aquí se hace el set de nombre
+user1.Nombre = "Pepito"; //se pueden modificar las propiedades, o sea, que por defecto son públicas
+user1.apellidos = "Grillo";
+
+info.innerHTML = `Usuario ${user1.Nombre} ${user1.apellidos} ${user1.password} creado correctamente.`;
+info.innerHTML += `<hr>Usuario ${user2.Nombre} ${user2.apellidos} ${user2.password} creado correctamente.`;
+info.innerHTML += `<hr>Usuario ${user3.Nombre} ${user3.apellidos} ${user3.password} creado correctamente.`;
+
+let arrayUsuarios = [user1, user2, user3, user4, user5];
+
+let usuariosOrdenados = Usuario.sortByName(arrayUsuarios);
+
+console.dir(usuariosOrdenados);
+
+let gamer1 = new Gamer("Gabriel", "González", "aurun26", "Animal Crossing");
+
+console.dir(gamer1.Nombre);
+
+info.innerHTML = "Gamer 1: " + gamer1.Nombre;
