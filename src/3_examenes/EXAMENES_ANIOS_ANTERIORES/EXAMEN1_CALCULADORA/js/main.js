@@ -10,6 +10,8 @@ const taResultado = document.getElementById("taResultado");
 //radios
 var arrayRadioSeleccionado = document.getElementsByName("versiones");
 
+const operando = document.getElementById("operando");
+
 //calculadora modo avanzada
 //<input type="button" value="+" class="botonOperacion"></input>
 
@@ -17,39 +19,57 @@ var arrayRadioSeleccionado = document.getElementsByName("versiones");
 let nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos
 let nodosBorradosAvanzada = [];
 
-
+nodos[0].addEventListener("click", suma); //este es el +
 
 taResultado.addEventListener("input", function (e) {
 
     //aquí vemos que sean solo números y puntos decimal
     //var regExp = new RegExp("/^\d+(\.\d+)?$/",""); ///^\d+(\.\d+)?$/;
     
-    let valor = e.target.value.replace(/[^0-9.]/g, ""); // Elimina cualquier carácter que NO sea 
+    let valor = e.target.value.replace(/[^0-9.\n/]/g, ""); // Elimina cualquier carácter que NO sea 
                                                         // número o punto
 
-    let regExpPunto = new RegExp("\\.", "g");
-
-    let ultimoDigito = e.target.value.length-1;
-
-    //si el valor contiene un punto ya, quitamos que se pueda poner otro punto
-    if (regExpPunto.test(valor)) {
-        e.target.value = e.target.value.substring(0, e.target.value.length-1); //se borra
-        //valor = valor.replace(ultimoDigito, "");
+    // Si hay más de un punto, conserva solo el primero
+    const partes = valor.split("."); //separa el número por el punto decimal
+    if (partes.length > 2) { //si las partes son dos o una está bien
+        valor = partes[0] + "." + partes.slice(1).join(""); //slice devuelve una copia del array partes pero sin el primer
+                                                            //elemento, porque es desde el índice 1 en adelante
+                                                            //y join lo que hace es unir esas partes por ningún operador
     }
 
-    e.target.value = valor;
+    
+    
+
+    e.target.value = valor; //esto es lo que realmente borra el segundo punto, porque sobreescribes el valor del textarea por el valor ya puesto bien
 
 
-    // console.log(taResultado.value);
-
-    // let ultimoDigito = e.target.value.charAt(e.target.value.length - 1);
-    // console.log(ultimoDigito);
-
-    // if (!regExp.test(ultimoDigito)) { //si NO es número o punto decimal
-        
-    //     e.target.value = e.target.value.substring(0, e.target.value.length-1); //se borra
-    // }
+    
 });
+
+//-----------------------------------------------------------------------------------------
+//ESTO ES PARA QUE NO PUEDA ESCRIBIR EN LA PRIMERA LÍNEA UNA VEZ PULSADO SUMA
+// Función que pone el cursor al final
+function cursorAlFinal() {
+    const fin = taResultado.value.length;
+    taResultado.setSelectionRange(fin, fin);
+}
+
+nodos[0].addEventListener("click", () => {
+    taResultado.value += "\n";
+    taResultado.focus();
+    cursorAlFinal();          // <- esto es lo que faltaba
+});
+
+// Bloquea teclas que mueven el cursor hacia atrás
+taResultado.addEventListener("keydown", (e) => {
+    const bloqueadas = ["ArrowUp", "ArrowLeft", "Home", "PageUp"];
+    if (bloqueadas.includes(e.key)) e.preventDefault();
+});
+
+// Al hacer clic, el cursor vuelve al final en vez de bloquear el ratón
+taResultado.addEventListener("mouseup", cursorAlFinal);
+taResultado.addEventListener("focus", cursorAlFinal);
+//-----------------------------------------------------------------------------------------
 
 //recorremos inputs radios para borrar nodos según lo que pulsemos
 for (let inputRadio of arrayRadioSeleccionado) {
@@ -68,7 +88,7 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
             //ponemos los botones de la versión básica:
             document.getElementById("tdOperacion1").appendChild(nodos[0]);
-            nodos[0].addEventListener("click", suma()); //este es el +
+            
             //nodosBorradosBasica.push(nodosBorradosBasica[0]);
             document.getElementById("tdOperacion2").appendChild(nodos[1]);
             //nodosBorradosBasica.push(nodosBorradosBasica[1]);
@@ -133,20 +153,14 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
 function suma() {
 
-    taResultado.innerHTML += "+";
+    
 
-    //cuando se haga click en el botón de suma, se recoge lo que haya en el textarea
-    let partesSigno = taResultado.value.split("+");
+    let ultimoDigito = taResultado.value.substr(-1, 1);
 
-    let resultado = 0;
-
-    //vamos recorriendo partesSigno y vamos sumando todos
-    for (let i in partesSigno) {
-
-        resultado += partesSigno[i];
+    if (ultimoDigito !== "+" && ultimoDigito !== "") { //si el último dígito no es un más y tampoco vacío, le concatenamos el más
+        taResultado.value += "\n";
+        operando.placeholder = "+";
     }
-
-    return resultado;
 }
 
 
