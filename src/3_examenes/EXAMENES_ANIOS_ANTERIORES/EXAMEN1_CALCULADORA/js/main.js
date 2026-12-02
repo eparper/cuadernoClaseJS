@@ -19,14 +19,20 @@ const operando = document.getElementById("operando");
 let nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos
 let nodosBorradosAvanzada = [];
 
-nodos[0].addEventListener("click", suma); //este es el +
+let valorOperando1;
+let valorOperando2;
 
-taResultado.addEventListener("input", function (e) {
+
+
+
+
+
+operando.addEventListener("input", function (e) {
 
     //aquí vemos que sean solo números y puntos decimal
     //var regExp = new RegExp("/^\d+(\.\d+)?$/",""); ///^\d+(\.\d+)?$/;
     
-    let valor = e.target.value.replace(/[^0-9.\n/]/g, ""); // Elimina cualquier carácter que NO sea 
+    let valor = e.target.value.replace(/[^0-9./]/g, ""); // Elimina cualquier carácter que NO sea 
                                                         // número o punto
 
     // Si hay más de un punto, conserva solo el primero
@@ -37,38 +43,23 @@ taResultado.addEventListener("input", function (e) {
                                                             //y join lo que hace es unir esas partes por ningún operador
     }
 
-    
-    
-
     e.target.value = valor; //esto es lo que realmente borra el segundo punto, porque sobreescribes el valor del textarea por el valor ya puesto bien
 
 
     
+
+    if (e.target.value !== "") { //si los operandos no son vacíos
+        nodos[0].addEventListener("click", suma, {once: true}); //este es el +
+        nodos[5].addEventListener("click", igual); 
+    }
+    else { //para que al principio no se pueda poner un signo de operación sin antes un operando
+        nodos[0].removeEventListener();
+        nodos[5].removeEventListener();
+    }
 });
 
 //-----------------------------------------------------------------------------------------
-//ESTO ES PARA QUE NO PUEDA ESCRIBIR EN LA PRIMERA LÍNEA UNA VEZ PULSADO SUMA
-// Función que pone el cursor al final
-function cursorAlFinal() {
-    const fin = taResultado.value.length;
-    taResultado.setSelectionRange(fin, fin);
-}
 
-nodos[0].addEventListener("click", () => {
-    taResultado.value += "\n";
-    taResultado.focus();
-    cursorAlFinal();          // <- esto es lo que faltaba
-});
-
-// Bloquea teclas que mueven el cursor hacia atrás
-taResultado.addEventListener("keydown", (e) => {
-    const bloqueadas = ["ArrowUp", "ArrowLeft", "Home", "PageUp"];
-    if (bloqueadas.includes(e.key)) e.preventDefault();
-});
-
-// Al hacer clic, el cursor vuelve al final en vez de bloquear el ratón
-taResultado.addEventListener("mouseup", cursorAlFinal);
-taResultado.addEventListener("focus", cursorAlFinal);
 //-----------------------------------------------------------------------------------------
 
 //recorremos inputs radios para borrar nodos según lo que pulsemos
@@ -153,16 +144,41 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
 function suma() {
 
+    valorOperando1 = operando.value;
+    taResultado.innerHTML = valorOperando1 + " +";
+    operando.value = "";
+
     
-
-    let ultimoDigito = taResultado.value.substr(-1, 1);
-
-    if (ultimoDigito !== "+" && ultimoDigito !== "") { //si el último dígito no es un más y tampoco vacío, le concatenamos el más
-        taResultado.value += "\n";
-        operando.placeholder = "+";
-    }
+    
 }
 
+function igual() {
+
+    let numero1 = parseFloat(valorOperando1);
+    let numero2;
+
+    valorOperando2 = operando.value;
+
+    if (valorOperando2 == "") {
+        numero2 = 0;
+    }
+    else {
+        numero2 = parseFloat(valorOperando2);
+    }
+
+    operando.value = "";
+
+    let operador = taResultado.value.substr(-1);
+
+    
+    
+
+    switch (operador) {
+        case "+": {
+            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 + numero2);
+        } break;
+    }
+}
 
 
 //---------------------------------------------
