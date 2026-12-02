@@ -51,10 +51,18 @@ operando.addEventListener("input", function (e) {
     if (e.target.value !== "") { //si los operandos no son vacíos
         nodos[0].addEventListener("click", suma, {once: true}); //este es el +
         nodos[5].addEventListener("click", igual); 
+        nodos[1].addEventListener("click", resta); 
+        nodos[2].addEventListener("click", multiplicacion); 
+        nodos[3].addEventListener("click", division);
+        nodos[4].addEventListener("click", raiz);
     }
     else { //para que al principio no se pueda poner un signo de operación sin antes un operando
         nodos[0].removeEventListener();
         nodos[5].removeEventListener();
+        nodos[1].removeEventListener();
+        nodos[2].removeEventListener();
+        nodos[3].removeEventListener();
+        nodos[4].removeEventListener();
     }
 });
 
@@ -152,6 +160,46 @@ function suma() {
     
 }
 
+function resta() {
+
+    valorOperando1 = operando.value;
+    taResultado.innerHTML = valorOperando1 + " -";
+    operando.value = "";
+
+    
+    
+}
+
+function multiplicacion() {
+
+    valorOperando1 = operando.value;
+    taResultado.innerHTML = valorOperando1 + " x";
+    operando.value = "";
+
+    
+    
+}
+
+function division() {
+
+    valorOperando1 = operando.value;
+    taResultado.innerHTML = valorOperando1 + " /";
+    operando.value = "";
+
+    
+    
+}
+
+function raiz() {
+
+    valorOperando1 = operando.value;
+    taResultado.innerHTML = valorOperando1 + " √";
+    operando.value = "";
+
+    
+    
+}
+
 function igual() {
 
     let numero1 = parseFloat(valorOperando1);
@@ -176,6 +224,18 @@ function igual() {
     switch (operador) {
         case "+": {
             taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 + numero2);
+        } break;
+        case "-": {
+            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 - numero2);
+        } break;
+        case "x": {
+            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 * numero2);
+        } break;
+        case "/": {
+            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 / numero2);
+        } break;
+        case "√": {
+            taResultado.innerHTML += " = " + Math.sqrt(numero1);
         } break;
     }
 }
