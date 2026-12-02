@@ -19,13 +19,13 @@ const operando = document.getElementById("operando");
 let nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos
 let nodosBorradosAvanzada = [];
 
-let valorOperando1;
-let valorOperando2;
+let valorOperando1 = "";
+let valorOperando2 = "";
 
 
 
-
-
+document.getElementById("bLimpiar").addEventListener("click", limpiar);
+nodos[5].addEventListener("click", igual); 
 
 operando.addEventListener("input", function (e) {
 
@@ -46,25 +46,22 @@ operando.addEventListener("input", function (e) {
     e.target.value = valor; //esto es lo que realmente borra el segundo punto, porque sobreescribes el valor del textarea por el valor ya puesto bien
 
 
-    
+    //al principio no se va a poder pulsar ningún botón hasta que se escriba en el oninput este
+    let modo = document.querySelector('input[name="versiones"]:checked'); // input con name versiones que esté checked
 
-    if (e.target.value !== "") { //si los operandos no son vacíos
-        nodos[0].addEventListener("click", suma, {once: true}); //este es el +
-        nodos[5].addEventListener("click", igual); 
-        nodos[1].addEventListener("click", resta); 
-        nodos[2].addEventListener("click", multiplicacion); 
-        nodos[3].addEventListener("click", division);
-        nodos[4].addEventListener("click", raiz);
+    //distinguimos entre versión básica y versión avanzada
+    if (modo.id == "versionBasica") {
+        activarListener(true);
     }
-    else { //para que al principio no se pueda poner un signo de operación sin antes un operando
-        nodos[0].removeEventListener();
-        nodos[5].removeEventListener();
-        nodos[1].removeEventListener();
-        nodos[2].removeEventListener();
-        nodos[3].removeEventListener();
-        nodos[4].removeEventListener();
+    else {
+        activarListenerAvanzada(true);
     }
+
+    
+    
 });
+
+
 
 //-----------------------------------------------------------------------------------------
 
@@ -105,6 +102,8 @@ for (let inputRadio of arrayRadioSeleccionado) {
             
         }
         if (e.target.id == "versionAvanzada") {
+
+            
             //borramos los botones de la versión básica:
             
             while (nodosBorradosBasica.length > 0) {
@@ -114,33 +113,46 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
             nodosBorradosBasica = [...nodos]; //esto hace una copia del array nodos para que luego en versionBasica podamos recorrerlo otra vez
 
-            let nodoLog = createNode("input", "", "", "", [{type: "button"}, {value: "log"}, {class: "botonOperacion"}]);
+            let nodoLog = createNode("input", "", "opLog", "", [{type: "button"}, {value: "log"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion1").appendChild(nodoLog);
             nodosBorradosAvanzada.push(nodoLog);
+            //nodoLog.onclick = () => operacionesAvanzada("Log()");
 
-            let nodoAbs = createNode("input", "", "", "", [{type: "button"}, {value: "abs"}, {class: "botonOperacion"}]);
+            let nodoAbs = createNode("input", "", "opAbs", "", [{type: "button"}, {value: "abs"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion2").appendChild(nodoAbs);
             nodosBorradosAvanzada.push(nodoAbs);
+            //nodoAbs.onclick = () => operacionesAvanzada("Abs()");
 
-            let nodoCos = createNode("input", "", "", "", [{type: "button"}, {value: "cos"}, {class: "botonOperacion"}]);
+            let nodoCos = createNode("input", "", "opCos", "", [{type: "button"}, {value: "cos"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion3").appendChild(nodoCos);
             nodosBorradosAvanzada.push(nodoCos);
+            //nodoCos.onclick = () => operacionesAvanzada("Cos()");
 
-            let nodoSen = createNode("input", "", "", "", [{type: "button"}, {value: "sen"}, {class: "botonOperacion"}]);
+            let nodoSen = createNode("input", "", "opSen", "", [{type: "button"}, {value: "sen"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion4").appendChild(nodoSen);
             nodosBorradosAvanzada.push(nodoSen);
+            //nodoSen.onclick = () => operacionesAvanzada("Sen()");
 
-            let nodoArcocos = createNode("input", "", "", "", [{type: "button"}, {value: "arcocos"}, {class: "botonOperacion"}]);
+            let nodoArcocos = createNode("input", "", "opArcocos", "", [{type: "button"}, {value: "arcocos"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion5").appendChild(nodoArcocos);
             nodosBorradosAvanzada.push(nodoArcocos);
+            //nodoArcocos.onclick = () => operacionesAvanzada("Arcocos()");
 
-            let nodoArcosen = createNode("input", "", "", "", [{type: "button"}, {value: "arcosen"}, {class: "botonOperacion"}]);
+            let nodoArcosen = createNode("input", "", "opArcosen", "", [{type: "button"}, {value: "arcosen"}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion6").appendChild(nodoArcosen);
             nodosBorradosAvanzada.push(nodoArcosen);
+            //nodoArcosen.onclick = () => operacionesAvanzada("Arcosen()");
 
-            let nodoIgual = createNode("input", "", "", "", [{type: "button"}, {value: "="}, {class: "botonOperacion"}]);
+            let nodoIgual = createNode("input", "", "opIgual", "", [{type: "button"}, {value: "="}, {class: "botonOperacion"}]);
             document.getElementById("tdOperacion8").appendChild(nodoIgual);
             nodosBorradosAvanzada.push(nodoIgual);
+
+            nodoIgual.onclick = igual;
+
+
+
+
+            
         }
 
     });
@@ -150,54 +162,94 @@ for (let inputRadio of arrayRadioSeleccionado) {
 
 /*************************************************************************** */
 
+function operacionesAvanzada(signo) {
+
+    valorOperando1 = operando.value;
+    taResultado.value = valorOperando1 + " " + signo;
+    operando.value = "";
+
+    activarListenerAvanzada(false);
+}
+
+function activarListenerAvanzada(sw) {
+
+
+    document.getElementById("opLog").onclick = sw ? () => operacionesAvanzada("Log()") : null;
+    document.getElementById("opAbs").onclick = sw ? () => operacionesAvanzada("Abs()") : null;
+    document.getElementById("opCos").onclick = sw ? () => operacionesAvanzada("Cos()") : null;
+    document.getElementById("opSen").onclick = sw ? () => operacionesAvanzada("Sen()") : null;
+    document.getElementById("opArcocos").onclick = sw ? () => operacionesAvanzada("Arcocos()") : null;
+    document.getElementById("opArcosen").onclick = sw ? () => operacionesAvanzada("Arcosen()") : null;
+
+
+    // if (sw) {
+
+    //     document.getElementById("opLog").onclick = () => operacionesAvanzada("Log()");
+    //     document.getElementById("opAbs").onclick = () => operacionesAvanzada("Abs()");
+    //     document.getElementById("opCos").onclick = () => operacionesAvanzada("Cos()");
+    //     document.getElementById("opSen").onclick = () => operacionesAvanzada("Sen()");
+    //     document.getElementById("opArcocos").onclick = () => operacionesAvanzada("Arcocos()");
+    //     document.getElementById("opArcosen").onclick = () => operacionesAvanzada("Arcosen()");
+        
+        
+    // }
+    // else {
+    //     document.getElementById("opLog").onclick = "";
+    //     document.getElementById("opAbs").onclick = "";
+    //     document.getElementById("opCos").onclick = "";
+    //     document.getElementById("opSen").onclick = "";
+    //     document.getElementById("opArcocos").onclick = "";
+    //     document.getElementById("opArcosen").onclick = "";
+    //     //document.getElementById("opIgual").onclick = "";
+    // }
+    
+}
+
+
 function suma() {
 
     valorOperando1 = operando.value;
-    taResultado.innerHTML = valorOperando1 + " +";
+    taResultado.value = valorOperando1 + " +";
     operando.value = "";
 
-    
+    activarListener(false);
     
 }
 
 function resta() {
 
     valorOperando1 = operando.value;
-    taResultado.innerHTML = valorOperando1 + " -";
+    taResultado.value = valorOperando1 + " -";
     operando.value = "";
 
-    
-    
+    activarListener(false);
 }
 
 function multiplicacion() {
 
     valorOperando1 = operando.value;
-    taResultado.innerHTML = valorOperando1 + " x";
+    taResultado.value = valorOperando1 + " x";
     operando.value = "";
 
-    
-    
+    activarListener(false);
 }
 
 function division() {
 
     valorOperando1 = operando.value;
-    taResultado.innerHTML = valorOperando1 + " /";
+    taResultado.value = valorOperando1 + " /";
     operando.value = "";
 
-    
-    
+    activarListener(false);
 }
 
 function raiz() {
 
     valorOperando1 = operando.value;
-    taResultado.innerHTML = valorOperando1 + " √";
+    taResultado.value = valorOperando1 + " √";
     operando.value = "";
 
-    
-    
+    activarListener(false);
 }
 
 function igual() {
@@ -223,21 +275,99 @@ function igual() {
 
     switch (operador) {
         case "+": {
-            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 + numero2);
+            taResultado.value += " " + valorOperando2 + " = " + (numero1 + numero2);
         } break;
         case "-": {
-            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 - numero2);
+            taResultado.value += " " + valorOperando2 + " = " + (numero1 - numero2);
         } break;
         case "x": {
-            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 * numero2);
+            taResultado.value += " " + valorOperando2 + " = " + (numero1 * numero2);
         } break;
         case "/": {
-            taResultado.innerHTML += " " + valorOperando2 + " = " + (numero1 / numero2);
+            taResultado.value += " " + valorOperando2 + " = " + (numero1 / numero2);
         } break;
         case "√": {
-            taResultado.innerHTML += " = " + Math.sqrt(numero1);
+            taResultado.value += " = " + Math.sqrt(numero1);
         } break;
+        //avanzada
+        
+
+
+
+        
     }
+
+    let expresion = taResultado.value.split(" = ")[0];
+
+    if (expresion.includes("Log()")) {
+        taResultado.value = expresion + " = " + Math.log(numero1);
+    }
+    else if (expresion.includes("Abs()")) {
+        taResultado.value = expresion + " = " + Math.abs(numero1);
+    }
+    else if (expresion.includes("Cos()")) {
+        taResultado.value = expresion + " = " + Math.cos(numero1);
+    }
+    else if (expresion.includes("Sen()")) {
+        taResultado.value = expresion + " = " + Math.sin(numero1);
+    }
+    else if (expresion.includes("Arcocos()")) {
+        taResultado.value = expresion + " = " + Math.acos(numero1);
+    }
+    else if (expresion.includes("Arcosen()")) {
+        taResultado.value = expresion + " = " + Math.asin(numero1);
+    }
+
+    let modo = document.querySelector('input[name="versiones"]:checked'); // input con name versiones que esté checked
+
+    //distinguimos entre versión básica y versión avanzada
+    if (modo.id == "versionBasica") {
+        activarListener(false);
+    }
+    else {
+        activarListenerAvanzada(false);
+    }
+    
+}
+function activarListener(sw) {
+
+    if (sw) {
+        nodos[0].addEventListener("click", suma); //este es el +
+        //nodos[5].addEventListener("click", igual); 
+        nodos[1].addEventListener("click", resta); 
+        nodos[2].addEventListener("click", multiplicacion); 
+        nodos[3].addEventListener("click", division);
+        nodos[4].addEventListener("click", raiz);
+    }
+    else {
+        nodos[0].removeEventListener("click", suma);
+        //nodos[5].removeEventListener("click", igual);
+        nodos[1].removeEventListener("click", resta);
+        nodos[2].removeEventListener("click", multiplicacion);
+        nodos[3].removeEventListener("click", division);
+        nodos[4].removeEventListener("click", raiz);
+    }
+    
+}
+
+
+function limpiar() {
+
+    taResultado.value = "";
+    operando.value = "";
+
+    valorOperando1 = "";
+    valorOperando2 = "";
+
+    //let modo = document.querySelector('input[name="versiones"]:checked'); // input con name versiones que esté checked
+
+    //distinguimos entre versión básica y versión avanzada
+    // if (modo.id == "versionBasica") {
+    //     activarListener(true);
+    // }
+    // else {
+    //     activarListenerAvanzada(true);
+    // }
 }
 
 
