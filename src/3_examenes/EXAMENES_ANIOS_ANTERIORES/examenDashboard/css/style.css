@@ -1,0 +1,325 @@
+/* =========================================================
+   Sistema de Gestión TechCorp — hoja de estilos
+   Usa sobre todo selectores de elemento (fieldset, article,
+   button...) para encajar con tu HTML sin tocar clases.
+   ========================================================= */
+
+/* ---------- Variables (tema Claro por defecto) ---------- */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #dbeafe;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fee2e2;
+  --success: #16a34a;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .06);
+  --shadow-hover: 0 4px 8px rgba(15, 23, 42, .08), 0 12px 28px rgba(15, 23, 42, .10);
+  --focus: 0 0 0 3px rgba(37, 99, 235, .25);
+  --transition: .18s ease;
+
+  color-scheme: light;
+}
+
+/* ---------- Tema Oscuro ----------
+   Aplica con: <body class="oscuro"> */
+.oscuro {
+  background-color: #000;
+  color:white;
+}
+
+/* ---------- Tema Alto Contraste ---------- */
+.alto-contraste,
+[data-theme="alto-contraste"] {
+  --bg: #000;
+  --surface: #000;
+  --surface-alt: #000;
+  --text: #fff;
+  --text-muted: #fff;
+  --border: #fff;
+  --border-strong: #fff;
+  --primary: #ffff00;
+  --primary-hover: #ffff66;
+  --primary-soft: #333300;
+  --danger: #ff4d4d;
+  --danger-hover: #ff8080;
+  --danger-soft: #000;
+  --shadow: none;
+  --shadow-hover: none;
+  --focus: 0 0 0 3px #00ffff;
+  color-scheme: dark;
+}
+.alto-contraste button,
+[data-theme="alto-contraste"] button { color: #000; }
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+
+/* Cabecera */
+h1 {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* ---------- Paneles (fieldset) ---------- */
+fieldset {
+  margin: 0 0 .9rem;
+  padding: .6rem .9rem .9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+legend {
+  padding: .15rem .6rem;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+/* ---------- Columna del formulario: máx. 30% del ancho ---------- */
+#main-title {
+  background-color: #9e9fa1;
+}
+
+aside {
+  float: left;
+  margin-right: 2%;
+  max-width: 30vw;
+}
+
+main {
+  float: left;
+  width: 68vw;
+  padding: 2%;
+}
+
+/* ---------- Etiquetas y campos ---------- */
+label {
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="url"],
+input[type="number"],
+input[type="tel"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  /* color: var(--text); */
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* Radios y checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+  width: .95rem;
+  height: .95rem;
+  margin: 0 .4rem 0 0;
+  vertical-align: middle;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Etiquetas que contienen un radio/checkbox: en línea, peso normal */
+label:has(> input[type="radio"]),
+label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  margin: .15rem 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Slider de tamaño de fuente */
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: .25rem 0 .5rem;
+  cursor: pointer;
+}
+
+/* ---------- Botones ---------- */
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .35rem .8rem;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover { background: var(--primary-hover); }
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Botón principal de formulario: ancho completo */
+form button[type="submit"],
+form input[type="submit"] {
+  width: 100%;
+  margin-top: .8rem;
+}
+
+/* ---------- Cards de empleado (article) ---------- */
+article {
+  position: relative;
+  margin: 0 0 .75rem;
+  padding: .75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+article:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+article h3,
+article h2 {
+  margin-bottom: .1rem;
+}
+
+/* Línea de email | antigüedad */
+article header,
+article small,
+article > p:first-of-type {
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+
+article hr {
+  margin: .5rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+article p { margin: .3rem 0; }
+
+article h4,
+article strong {
+  display: block;
+  margin: .5rem 0 .3rem;
+  color: var(--text-muted);
+}
+
+/* Habilidades como "chips" */
+article ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: 0 0 .6rem;
+  padding: 0;
+  list-style: none;
+}
+
+article li {
+  padding: .1rem .55rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+}
+
+#op{
+  opacity: 70%;
+}
+
+/* Barra de rendimiento (<progress> o <meter>) */
+progress,
+meter {
+  width: 160px;
+  height: .55rem;
+  vertical-align: middle;
+  border: none;
+  border-radius: 999px;
+}
+
+/* Botones de la card: zona de acciones alineada abajo */
+article button {
+  padding: .25rem .7rem;
+  font-size: .78rem;
+  margin-right: .3rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+}
+article button:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Botón destructivo (Despedir): último botón de la card o clase .peligro */
+article button:last-of-type,
+button.peligro,
+button.despedir {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
+}
+
+#er {
+  color:rgb(218, 33, 33);
+  padding: 1.5rem;
+  text-align: center;
+}
