@@ -34,9 +34,23 @@
 
 /* ---------- Tema Oscuro ----------
    Aplica con: <body class="oscuro"> */
-.oscuro {
+/* .oscuro {
   background-color: #000;
-  color:white;
+  color: white;
+} */
+
+.oscuro {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --border-strong: #475569;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: #1e3a8a;
+  color-scheme: dark;
 }
 
 /* ---------- Tema Alto Contraste ---------- */
@@ -60,13 +74,18 @@
   --focus: 0 0 0 3px #00ffff;
   color-scheme: dark;
 }
+
 .alto-contraste button,
-[data-theme="alto-contraste"] button { color: #000; }
+[data-theme="alto-contraste"] button {
+  color: #000;
+}
 
 /* ---------- Base ---------- */
 *,
 *::before,
-*::after { box-sizing: border-box; }
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -78,7 +97,12 @@ body {
   background-color: var(--bg);
 }
 
-h1, h2, h3 { line-height: 1.25; margin: 0; }
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0;
+}
 
 /* Cabecera */
 h1 {
@@ -201,7 +225,9 @@ input[type="button"] {
 
 button:hover,
 input[type="submit"]:hover,
-input[type="button"]:hover { background: var(--primary-hover); }
+input[type="button"]:hover {
+  background: var(--primary-hover);
+}
 
 button:disabled {
   opacity: .5;
@@ -242,7 +268,7 @@ article h2 {
 /* Línea de email | antigüedad */
 article header,
 article small,
-article > p:first-of-type {
+article>p:first-of-type {
   color: var(--text-muted);
   font-size: .8rem;
 }
@@ -253,7 +279,9 @@ article hr {
   border-top: 1px solid var(--border);
 }
 
-article p { margin: .3rem 0; }
+article p {
+  margin: .3rem 0;
+}
 
 article h4,
 article strong {
@@ -280,7 +308,7 @@ article li {
   border-radius: 999px;
 }
 
-#op{
+#op {
   opacity: 70%;
 }
 
@@ -303,6 +331,7 @@ article button {
   background: var(--surface-alt);
   border-color: var(--border-strong);
 }
+
 article button:hover {
   background: var(--surface);
   border-color: var(--primary);
@@ -319,7 +348,7 @@ button.despedir {
 }
 
 #er {
-  color:rgb(218, 33, 33);
+  color: rgb(218, 33, 33);
   padding: 1.5rem;
   text-align: center;
 }
