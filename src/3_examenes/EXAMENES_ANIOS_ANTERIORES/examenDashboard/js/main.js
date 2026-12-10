@@ -38,6 +38,10 @@ let iPass = createNode("input", "", "iPass", "", [{type: "password"}, {name: "pa
 let labelPassConfirmar = createNode("label", "Confirmar password: ", "", "", [{for: "pass2"}]);
 let iPassConfirmar = createNode("input", "", "iPassConfirmar", "", [{type: "password"}, {name: "pass2"}]);
 
+let labelFechaContratacion = createNode("label", "Fecha Contratación: ", "", "", [{for: "fechaContr"}]);
+let iFechaContratacion = createNode("input", "", "iFechaContratacion", "", [{type: "date"}, {name: "fechaContr"}]);
+
+
 fieldset1.appendChild(h4Tema);
 
 
