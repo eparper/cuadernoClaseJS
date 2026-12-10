@@ -460,6 +460,10 @@ document.getElementById("buttonResgistrar").addEventListener("click", () => {
     document.getElementById("er").innerText += error.message + "\n";
   }
 
+  setInterval(() => {
+    document.getElementById("er").innerText = "";
+  }, 3000);
+
   // Si no hay errores se registra el usuario
   if (document.getElementById("er").innerText === "") {
     efi = parseInt(Math.random() * 100);
