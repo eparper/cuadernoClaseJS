@@ -1,3 +1,5 @@
+import { Juego } from "./Juego.js";
+
 export class Bicho {
   //propiedades privadas
   #id;
@@ -5,7 +7,7 @@ export class Bicho {
   #velocidad;
   #altura;
   #puntos;
-  #vivo;
+  #vivo = true;
 
   #posX;
 
@@ -18,13 +20,13 @@ export class Bicho {
     
     
     if (!this.validaEntero(id)) {
-      throw new Exception("El id es incorrecto");
+      throw new Error("El id es incorrecto");
     }
 
     this.#id = id; 
     //-----------------------------------------
     if (!this.validaEntero(tamaño)) {
-      throw new Exception("El tamaño es incorrecto");
+      throw new Error("El tamaño es incorrecto");
     }
     
     if (tamaño < 20 || tamaño > 200) {
@@ -38,7 +40,7 @@ export class Bicho {
 
     //-----------------------------------------
     if (velocidad == "") {
-      throw new Exception("La velocidad es incorrecta");
+      throw new Error("La velocidad es incorrecta");
     } 
 
     velocidad = parseInt(velocidad);
@@ -54,13 +56,13 @@ export class Bicho {
 
     //-----------------------------------------
     if (!(juego instanceof Juego))
-      throw new Exception("La instancia de Juego es incorrecta");
+      throw new Error("La instancia de Juego es incorrecta");
 
     this.#juego = juego;
 
     //-----------------------------------------
 
-    this.#puntos = Math.round(velocidad * 100 / tamaño);
+    this.#puntos = Math.round(this.#velocidad * 100 / this.#tamanio);
 
     //-----------------------------------------
 
@@ -68,8 +70,8 @@ export class Bicho {
 
     //-----------------------------------------
 
-    //debe estar entre 899.2 y 569.6
-    this.#altura = Math.floor(Math.random() * (899.2 - 569.6) + 569.6);
+    const zona = document.getElementById("zonaBichos");
+    this.#altura = Math.floor(Math.random() * (zona.clientHeight - this.#tamanio));
 
     //situamos al bicho fuera de la pantalla por la izquierda, a distinta distancia
     //para que no entren todos a la vez: (al tamaño en negativo, le restamos el id por una cantidad
@@ -78,22 +80,6 @@ export class Bicho {
   }
 
   //getters y setters
-  get Id() {
-    return this.#id;
-  }
-
-  get Tamanio() {
-    return this.#tamanio;
-  }
-
-  get Velocidad() {
-    return this.#velocidad;
-  }
-
-  get Altura() {
-    return this.#altura;
-  }
-
   get Puntos() {
     return this.#puntos;
   }
@@ -102,80 +88,11 @@ export class Bicho {
     return this.#vivo;
   }
 
-  get PosX() {
-    return this.#posX;
-  }
-
-  get Imagen() {
-    return this.#imagen;
-  }
-
-  get Intervalo() {
-    return this.#intervalo;
-  }
-
-  get Juego() {
-    return this.#juego;
-  }
-
-  //setters
-  set Id(newValue) {
-    this.#id = newValue;
-  }
-
-  set Tamanio(newValue) {
-    this.#tamanio = newValue;
-  }
-
-  set Velocidad(newValue) {
-    this.#velocidad = newValue;
-  }
-
-  set Altura(newValue) {
-    this.#altura = newValue;
-  }
-
-  set Puntos(newValue) {
-    this.#puntos = newValue;
-  }
-
-  set Vivo(newValue) {
-    this.#vivo = newValue;
-  }
-
-  set PosX(newValue) {
-    this.#posX = newValue;
-  }
-
-  set Imagen(newValue) {
-    this.#imagen = newValue;
-  }
-
-  set Intervalo(newValue) {
-    this.#intervalo = newValue;
-  }
-
-  set Juego(newValue) {
-    this.#juego = newValue;
-  }
-
 
   //--------------------------------------
-
-  validaEntero(id) {
-    if (id == "") {
-      return false;
-    } 
-
-    id = parseInt(id);
-    
-    if (isNaN(id)) {
-      return false;
-    } 
-    if (parseInt(id) < 0)
-      return false;
-
-    return true;
+  //comprueba que el número sea entero y sea 0 o positivo
+  validaEntero(valor) {
+    return Number.isInteger(valor) && valor >= 0;
   }
 
   //contenedor es el padre que contiene la imagen, en este caso zonaBichos es el contenedor
@@ -198,13 +115,67 @@ export class Bicho {
   }
 
   volar() {
-    setInterval(function () {
 
-      this.PosX += 10;
+    this.detener();
+    let fotograma = 1;
+
+    //para avanzar:
+    this.#intervalo = setInterval(() => {
+
+      this.#posX += this.#velocidad;
+      this.#imagen.style.left = `${this.#posX}px`;
+
+
+      //alternar imágenes:
+      if (fotograma == 1) {
+        fotograma = 2;
+      }
+      else {
+        fotograma = 1;
+      }
+
+      //la ruta
+      this.#imagen.src = `src/m${fotograma}t.png`;
+
+      //si ha salido entero por la derecha:
+      if (this.#posX > this.#imagen.parentElement.clientWidth) {
+        this.detener();
+        this.#juego.bichoEscapado(this);
+      }
+
 
     }, 50);
   }
 
   
-}
 
+
+  detener() {
+    clearInterval(this.#intervalo);
+  }
+
+
+  morir() {
+    //si el bicho NO sigue vivo o la partida NO está en juego:
+    if (!this.#vivo || this.#juego.Estado !== "jugando")
+      return; //sale de la función
+
+
+    this.#vivo = false; //lo matamos
+    this.detener();
+
+    //explosión:
+    this.#imagen.src = "src/explosion01.png";
+    new Audio("src/explosion01.wav").play();
+
+    this.#juego.bichoMuerto(this);
+    setTimeout(() => this.eliminar(), 300);
+
+  }
+
+  eliminar() {
+    this.detener();
+    this.#imagen.remove(); //quita la imagen del DOM
+  }
+
+}

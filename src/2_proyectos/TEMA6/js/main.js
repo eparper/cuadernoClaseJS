@@ -1,3 +1,5 @@
-import { Bicho } from "./Bicho";
+import { Juego } from "./Juego.js";
 
-let miBicho = new Bicho(1, 50, 10, );
+let miJuego = new Juego();
+
+miJuego.iniciar();

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bichos</title>
     <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
     <!-- esto es el fondo en loop -->
@@ -14,7 +15,15 @@
 
     <div class="marcador">
         <h1 id="marcador">0</h1>
+
+        <h1 id="nivel">0</h1>
+
+        <h1 id="vivos">0</h1>
+
+        <h1 id="mensaje">Mensaje</h1>  
     </div>
+
+      
 
     <div id="zonaBichos">
 
@@ -25,23 +34,23 @@
     
     <footer>
         <div class="boton-niveles">
-            <button id="nivel1">Nivel 1</button>
+            <button class="nivel" data-nivel="1">Nivel 1</button>
         </div>
 
         <div class="boton-niveles">
-            <button id="nivel2">Nivel 2</button>
+            <button class="nivel" data-nivel="2">Nivel 2</button>
         </div>
 
         <div class="boton-niveles">
-            <button id="nivel3">Nivel 3</button>
+            <button class="nivel" data-nivel="3">Nivel 3</button>
         </div>
 
         <div class="boton-niveles">
-            <button id="nivel4">Nivel 4</button>
+            <button class="nivel" data-nivel="4">Nivel 4</button>
         </div>
 
         <div class="boton-niveles">
-            <button id="nivel5">Nivel 5</button>
+            <button class="nivel" data-nivel="5">Nivel 5</button>
         </div>
     </footer>
 
