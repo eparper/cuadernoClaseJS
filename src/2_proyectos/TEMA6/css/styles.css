@@ -47,7 +47,7 @@ body {
     height: 100%;
 }
 
-/* ---------- Cacho de arriba ---------- */
+/* ---------- Parte de arriba (marcador) ---------- */
 .marcador {
     flex: 0 0 var(--alto-arriba);
     display: flex;
@@ -70,7 +70,7 @@ body {
     min-height: 0;
 }
 
-/* ---------- Cacho de abajo ---------- */
+/* ---------- Parte de abajo (footer) ---------- */
 footer {
     flex: 0 0 var(--alto-abajo);
     display: flex;
@@ -81,10 +81,23 @@ footer {
     z-index: 1;
 }
 
+/* ---------- Botones para elegir nivel ---------- */
 .boton-niveles button {
     cursor: pointer;
 }
 
+
+/* ---------- Configuración de bicho y zona de bichos ---------- */
 .bicho {
   position: absolute;
+}
+
+#zonaBichos,
+.bicho {
+  cursor: url("../src/red.svg") 18 18, crosshair; /* para el cursor */
+}
+
+.bicho {
+  user-select: none;        /* no se puede seleccionar */
+  -webkit-user-drag: none;  /* no se puede arrastrar */
 }

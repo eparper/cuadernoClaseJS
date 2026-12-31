@@ -1,5 +1,5 @@
-import { Juego } from "./Juego.js";
+import { Juego } from "./Juego.js"; //aquí importo juego
 
-let miJuego = new Juego();
+let miJuego = new Juego(); //creo instancia de juego
 
-miJuego.iniciar();
+miJuego.iniciar(); //inicio el juego
